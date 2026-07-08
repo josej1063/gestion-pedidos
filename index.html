@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pedidos</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-shell" id="appShell">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>📦 Pedidos</h2>
+        </div>
+
+        <ul>
+
+            <li class="active" data-panel="inicio">
+                <i class="fa-solid fa-house"></i>
+                Inicio
+            </li>
+
+            <li data-panel="pedidos">
+                <i class="fa-solid fa-box"></i>
+                Pedidos
+            </li>
+
+            <li data-panel="clientes">
+                <i class="fa-solid fa-users"></i>
+                Clientes
+            </li>
+
+            <li data-panel="transportadoras">
+                <i class="fa-solid fa-truck"></i>
+                Transportadoras
+            </li>
+
+            <li data-panel="dinero">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                Dinero
+            </li>
+
+            <li data-panel="estadisticas">
+                <i class="fa-solid fa-chart-column"></i>
+                Estadísticas
+            </li>
+
+            <li data-panel="configuracion">
+                <i class="fa-solid fa-gear"></i>
+                Configuración
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="main">
+
+        <section id="panel-inicio" class="panel-section active">
+            <header>
+                <h1 id="tituloDashboard">Dashboard</h1>
+                <div class="search">
+                    <input id="searchInput" type="text" placeholder="Buscar pedido...">
+                    <button type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section class="cards">
+                <div class="card">
+                    <span>Total Pedidos</span>
+                    <h2 id="totalPedidos">0</h2>
+                </div>
+                <div class="card">
+                    <span>En Tránsito</span>
+                    <h2 id="totalTransito">0</h2>
+                </div>
+                <div class="card">
+                    <span>Entregados</span>
+                    <h2 id="totalEntregados">0</h2>
+                </div>
+                <div class="card">
+                    <span>Dinero por Recibir</span>
+                    <h2 id="totalPorRecibir">$0</h2>
+                </div>
+            </section>
+
+            <section class="chart">
+                <div class="chart-header">
+                    <h2>Resumen rápido</h2>
+                    <span id="resumenTexto">0 pedidos registrados</span>
+                </div>
+                <div class="chart-content" id="resumenDetalle">
+                    Aquí aparecerá el resumen de tus pedidos.
+                </div>
+            </section>
+        </section>
+
+        <section id="panel-pedidos" class="panel-section">
+            <div class="panel-header">
+                <h2>Gestión de pedidos</h2>
+                <p>Registra, edita y elimina tus pedidos desde aquí.</p>
+            </div>
+
+            <section class="table">
+                <div class="table-header">
+                    <h2>Pedidos Recientes</h2>
+                    <button id="btnNuevoPedido" type="button">+ Nuevo Pedido</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Guía</th>
+                            <th>Estado</th>
+                            <th>Valor</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPedidos"></tbody>
+                </table>
+            </section>
+        </section>
+
+        <section id="panel-clientes" class="panel-section">
+            <div class="panel-header">
+                <h2>Clientes</h2>
+                <p>Administra tus clientes y su historial.</p>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-actions">
+                    <h3>Clientes de tus pedidos</h3>
+                    <button id="btnNuevoCliente" class="btn-primary" type="button">Actualizar</button>
+                </div>
+                <table class="mini-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Pedido</th>
+                            <th>Guía</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaClientes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="panel-transportadoras" class="panel-section">
+            <div class="panel-header">
+                <h2>Transportadoras</h2>
+                <p>Consulta el estado de tus domicilios con Interrapidísimo.</p>
+            </div>
+
+            <div class="panel-card transport-card">
+                <h3>Seguimiento de guías</h3>
+                <p>Ingresa la guía real de Interrapidísimo y revisa el estado actual del envío desde este panel.</p>
+
+                <div class="tracking-form">
+                    <input id="guiaTracking" type="text" placeholder="Ej: IR-123456789" />
+                    <button id="btnBuscarGuia" type="button">Consultar</button>
+                </div>
+
+                <div id="resultadoTracking" class="tracking-result">
+                    <p class="muted">Aún no has consultado ninguna guía.</p>
+                </div>
+
+                <div id="trackingFallback" class="tracking-fallback">
+                    <p>Si el sitio de Interrapidísimo bloquea la vista directa, puedes abrir la consulta oficial desde aquí.</p>
+                    <a id="trackingLink" href="https://siguetuenvio.interrapidisimo.com/" target="_blank" rel="noopener noreferrer">Abrir seguimiento oficial</a>
+                </div>
+
+                <div class="tracking-details">
+                    <h4>Detalle del envío</h4>
+                    <ul>
+                        <li>Transportadora: Interrapidísimo</li>
+                        <li>Tipo: Domicilios y envíos nacionales</li>
+                        <li>Actualización: automática al consultar</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-dinero" class="panel-section">
+            <div class="panel-header">
+                <h2>Dinero</h2>
+                <p>Controla ingresos, pagos y saldos pendientes.</p>
+            </div>
+
+            <div class="panel-card money-grid">
+                <div class="money-card">
+                    <span>Ingresos</span>
+                    <h3 id="ingresosTotales">$0</h3>
+                </div>
+                <div class="money-card">
+                    <span>Pagos</span>
+                    <h3 id="pagosTotales">$0</h3>
+                </div>
+                <div class="money-card">
+                    <span>Saldo</span>
+                    <h3 id="saldoTotal">$0</h3>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-actions">
+                    <h3>Resumen de los pedidos</h3>
+                </div>
+                <ul id="listaMovimientos" class="movement-list"></ul>
+            </div>
+        </section>
+
+        <section id="panel-estadisticas" class="panel-section">
+            <div class="panel-header">
+                <h2>Estadísticas</h2>
+                <p>Analiza el comportamiento de tus ventas y entregas.</p>
+            </div>
+            <div class="panel-card stats-grid">
+                <div class="stat-card">
+                    <h3 id="estadisticaPendientes">0</h3>
+                    <span>Pendientes</span>
+                </div>
+                <div class="stat-card">
+                    <h3 id="estadisticaTransito">0</h3>
+                    <span>En tránsito</span>
+                </div>
+                <div class="stat-card">
+                    <h3 id="estadisticaEntregados">0</h3>
+                    <span>Entregados</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-configuracion" class="panel-section">
+            <div class="panel-header">
+                <h2>Configuración</h2>
+                <p>Ajusta tu sistema y preferencias.</p>
+            </div>
+            <div class="panel-card config-list">
+                <label class="switch-row">
+                    <span>Mostrar resumen del dashboard</span>
+                    <input id="toggleResumen" type="checkbox" checked>
+                </label>
+                <label class="switch-row">
+                    <span>Recordar pedidos al recargar</span>
+                    <input id="togglePersistencia" type="checkbox" checked>
+                </label>
+                <label class="switch-row">
+                    <span>Activar alertas de entregas</span>
+                    <input id="toggleAlertas" type="checkbox">
+                </label>
+                <button id="btnGuardarConfig" class="btn-primary" type="button">Guardar cambios</button>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Nuevo pedido</h3>
+                <button id="btnCerrarModal" class="icon-btn" type="button" aria-label="Cerrar">×</button>
+            </div>
+
+            <form id="formPedido">
+                <input type="hidden" id="pedidoId">
+
+                <label>
+                    Pedido
+                    <input id="pedidoNumero" type="text" required placeholder="#1004">
+                </label>
+
+                <label>
+                    Cliente
+                    <input id="clienteNombre" type="text" required placeholder="Nombre del cliente">
+                </label>
+
+                <label>
+                    Guía
+                    <input id="guiaNumero" type="text" required placeholder="ABC12345">
+                </label>
+
+                <label>
+                    Dirección
+                    <input id="direccionPedido" type="text" placeholder="Calle 45 # 12-34">
+                </label>
+
+                <label>
+                    Estado
+                    <select id="estadoPedido" required>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En tránsito">En tránsito</option>
+                        <option value="Entregado">Entregado</option>
+                    </select>
+                </label>
+
+                <label>
+                    Valor
+                    <input id="valorPedido" type="number" min="0" step="1000" required placeholder="120000">
+                </label>
+
+                <div class="modal-actions">
+                    <button id="btnCancelarModal" class="btn-secondary" type="button">Cancelar</button>
+                    <button class="btn-primary" type="submit">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalDetalleOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="detalleTitle">Detalle del pedido</h3>
+                <button id="btnCerrarDetalle" class="icon-btn" type="button" aria-label="Cerrar">×</button>
+            </div>
+            <div id="detallePedidoContent" class="detail-content"></div>
+            <div class="modal-actions">
+                <button id="btnEditarDesdeDetalle" class="btn-primary" type="button">Editar</button>
+                <button id="btnCerrarDetalleModal" class="btn-secondary" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
